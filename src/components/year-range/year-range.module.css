@@ -1,0 +1,154 @@
+.range {
+  --thumb: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  color: #fff;
+}
+
+.values {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: var(--ff-panel-blue);
+}
+
+.value strong {
+  font-family: var(--display-face);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ff-gold);
+}
+
+.track {
+  --start: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--from));
+  --end: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--to));
+  position: relative;
+  height: 44px;
+}
+
+.track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 5px;
+  border: 1px solid #000;
+  background:
+    linear-gradient(
+        to right,
+        transparent var(--start),
+        var(--ff-gold) var(--start),
+        var(--ff-gold) var(--end),
+        transparent var(--end)
+      )
+      border-box,
+    rgba(0, 0, 0, 0.5);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.track input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.track input:focus-visible {
+  outline: none;
+}
+
+.track.fromOnTop input.from {
+  z-index: 1;
+}
+
+.track input::-webkit-slider-runnable-track {
+  height: var(--thumb);
+  background: none;
+}
+
+.track input::-moz-range-track {
+  background: none;
+}
+
+.track input::-webkit-slider-thumb {
+  pointer-events: auto;
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ff-navy) 0 4px, var(--ff-gold) 5px);
+  border: 2px solid #000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+
+.track input::-moz-range-thumb {
+  pointer-events: auto;
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ff-navy) 0 4px, var(--ff-gold) 5px);
+  border: 2px solid #000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+
+.track input::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.track input::-moz-range-thumb:hover {
+  transform: scale(1.12);
+}
+
+.track input:active::-webkit-slider-thumb {
+  transform: scale(1.18);
+  cursor: grabbing;
+}
+
+.track input:active::-moz-range-thumb {
+  transform: scale(1.18);
+  cursor: grabbing;
+}
+
+.track input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.track input:focus-visible::-moz-range-thumb {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track input::-webkit-slider-thumb {
+    transition: none;
+  }
+
+  .track input::-moz-range-thumb {
+    transition: none;
+  }
+}
