@@ -197,22 +197,20 @@ export function WikiSearch(opts: IWikiSearchOptions): IWikiSearch {
 
   const $list = <ul hidden className={searchStyles.list} role="listbox" />;
 
-  const $field = (
-    <div
-      className={searchStyles.field}
-      cleanup={[
-        () => {
-          return clearTimeout(timer);
-        },
-      ]}
-    >
-      {$input}
-      {$list}
-    </div>
-  );
-
   return {
-    el: $field,
+    el: (
+      <div
+        className={searchStyles.field}
+        cleanup={[
+          () => {
+            return clearTimeout(timer);
+          },
+        ]}
+      >
+        {$input}
+        {$list}
+      </div>
+    ),
     input: () => {
       return $input;
     },

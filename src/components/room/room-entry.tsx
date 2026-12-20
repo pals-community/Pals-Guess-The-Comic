@@ -35,33 +35,6 @@ export const RoomEntry = () => {
     }
   };
 
-  const $nickname = (
-    <input
-      className={s.input}
-      maxLength={NICKNAME_MAX_LENGTH}
-      placeholder="Nickname"
-      autocomplete="off"
-      aria-label="Nickname"
-      value={nicknameDraft}
-      onInput={(e) => {
-        nicknameDraft = e.currentTarget.value;
-      }}
-    />
-  );
-
-  const $code = (
-    <input
-      className={[s.input, s.codeInput, s.grow]}
-      maxLength={ROOM_CODE_LENGTH}
-      placeholder="CODE"
-      aria-label="Room code"
-      value={codeDraft}
-      onInput={(e) => {
-        codeDraft = e.currentTarget.value;
-      }}
-    />
-  );
-
   const errorText = () => {
     return getError() || ROOM_STORE.error.get() || "";
   };
@@ -69,7 +42,19 @@ export const RoomEntry = () => {
   return (
     <div className={[s.screen, "room-entry"]}>
       <div className="room-span">
-        <Panel title="Your name">{$nickname}</Panel>
+        <Panel title="Your name">
+          <input
+            className={s.input}
+            maxLength={NICKNAME_MAX_LENGTH}
+            placeholder="Nickname"
+            autocomplete="off"
+            aria-label="Nickname"
+            value={nicknameDraft}
+            onInput={(e) => {
+              nicknameDraft = e.currentTarget.value;
+            }}
+          />
+        </Panel>
       </div>
       <Panel title="Host a room">
         <div className={s.row}>
@@ -95,7 +80,16 @@ export const RoomEntry = () => {
       </Panel>
       <Panel title="Join a room">
         <div className={s.row}>
-          {$code}
+          <input
+            className={[s.input, s.codeInput, s.grow]}
+            maxLength={ROOM_CODE_LENGTH}
+            placeholder="CODE"
+            aria-label="Room code"
+            value={codeDraft}
+            onInput={(e) => {
+              codeDraft = e.currentTarget.value;
+            }}
+          />
           <Button
             label="Join"
             onClick={() => {

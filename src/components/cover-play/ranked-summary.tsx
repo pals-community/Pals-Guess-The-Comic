@@ -147,26 +147,6 @@ export function RankedSummary({ onPlayAgain }: { onPlayAgain: () => void }) {
     }
   };
 
-  const $board = (
-    <div
-      trigger={[{ subscriber: subscribeBoard, triggerFunction: paintBoard }]}
-      onMount={[paintBoard]}
-    />
-  );
-
-  const $note = (
-    <p
-      role="status"
-      className={bound(() => {
-        return getNote().isError ? styles.error : styles.message;
-      })}
-    >
-      {() => {
-        return getNote().text;
-      }}
-    </p>
-  );
-
   const $input = (
     <input
       type="text"
@@ -214,26 +194,6 @@ export function RankedSummary({ onPlayAgain }: { onPlayAgain: () => void }) {
     }
   };
 
-  const $form = (
-    <UltraActivity
-      component={<form className={styles.form} onSubmit={onSubmit} />}
-      mode={{
-        state: () => {
-          return !isSubmitted();
-        },
-        subscriber: subscribeSubmitted,
-      }}
-    >
-      {$input}
-      <Button
-        label="Submit"
-        type="submit"
-        fullWidth
-        disabled={isSending}
-      />
-    </UltraActivity>
-  );
-
   fetchLeaderboard()
   .then(
     (entries) => {
@@ -254,9 +214,37 @@ export function RankedSummary({ onPlayAgain }: { onPlayAgain: () => void }) {
           <p className={styles.max}>/ {RANKED_MAX_SCORE}</p>
         </div>
 
-        {$form}
-        {$note}
-        {$board}
+        <UltraActivity
+          component={<form className={styles.form} onSubmit={onSubmit} />}
+          mode={{
+            state: () => {
+              return !isSubmitted();
+            },
+            subscriber: subscribeSubmitted,
+          }}
+        >
+          {$input}
+          <Button
+            label="Submit"
+            type="submit"
+            fullWidth
+            disabled={isSending}
+          />
+        </UltraActivity>
+        <p
+          role="status"
+          className={bound(() => {
+            return getNote().isError ? styles.error : styles.message;
+          })}
+        >
+          {() => {
+            return getNote().text;
+          }}
+        </p>
+        <div
+          trigger={[{ subscriber: subscribeBoard, triggerFunction: paintBoard }]}
+          onMount={[paintBoard]}
+        />
 
         <div className={styles.actions}>
 

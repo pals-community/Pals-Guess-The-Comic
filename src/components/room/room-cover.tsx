@@ -39,17 +39,6 @@ const pickStatus = () => {
 };
 
 export const RoomCover = ({ tick }: { tick: Sub }) => {
-  const $overlay = (
-    <UltraActivity
-      component={
-        <div role="status" className={s.overlay}>
-          {pickStatus}
-        </div>
-      }
-      mode={{ state: isNotReady, subscriber: [ROOM_STORE.room.subscribe] }}
-    />
-  );
-
   return (
     <CoverView
       src={() => {
@@ -59,7 +48,16 @@ export const RoomCover = ({ tick }: { tick: Sub }) => {
       revealed={revealed}
       subscribers={[ROOM_STORE.room.subscribe, tick]}
       height="min(calc(100vh - 340px), 460px)"
-      overlay={$overlay}
+      overlay={
+        <UltraActivity
+          component={
+            <div role="status" className={s.overlay}>
+              {pickStatus}
+            </div>
+          }
+          mode={{ state: isNotReady, subscriber: [ROOM_STORE.room.subscribe] }}
+        />
+      }
     />
   );
 };

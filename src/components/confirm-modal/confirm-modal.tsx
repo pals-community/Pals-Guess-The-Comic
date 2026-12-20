@@ -6,7 +6,6 @@ import { bound } from "../../ui/bound";
 
 export function ConfirmModal() {
   
-  const $summary = <summary>{CONFIRM_CONTEXT.itemsLabel.get}</summary>;
   const $itemList = <ul />;
 
   const paintItems = ($el: HTMLElement) => {
@@ -79,7 +78,7 @@ export function ConfirmModal() {
           onMount={[paintItems]}
           trigger={[{ subscriber: CONFIRM_CONTEXT.items.subscribe, triggerFunction: paintItems }]}
         >
-          {$summary}
+          <summary>{CONFIRM_CONTEXT.itemsLabel.get}</summary>
           {$itemList}
         </details>
 
