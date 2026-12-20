@@ -5,7 +5,7 @@ import { roomsRouter } from "../server/rooms.ts";
 
 //ENV VARS
 
-const GITHUB_REPO = 'https://github.com/AminPerez/guessthecomic';
+const GITHUB_REPO = 'https://github.com/pals-community/Pals-Guess-The-Comic';
 
 const ALLOWED_ACTIONS = new Set(["query", "parse"]);
 
