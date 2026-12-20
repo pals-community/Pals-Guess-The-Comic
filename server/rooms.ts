@@ -44,8 +44,6 @@ const LIMIT_WINDOW_S = 600;
 
 const CODE_ATTEMPTS = 5;
 
-const ROUND_KEYS = /^(cover|start|end|win|adv|tier|score|gain|g):/;
-
 const COVER_TEXT_MAX_LENGTH = 500;
 
 const JSON_SIZE_LIMIT = "4kb";
@@ -388,37 +386,6 @@ async function settle(
 
   await startRoundIfReady(db, code, h, i, now);
   await endRoundIfOver(db, code, h, i, now);
-
-}
-
-async function resetToLobby(
-  db: Redis,
-  code: string,
-  h: Hash
-) {
-
-  const key = roomKey(code);
-  const leftKeys = playersOf(h)
-  .filter(({ id }) => {
-    return h[`left:${id}`];
-  })
-  .flatMap(({ id }) => {
-    const tokensAndHost = Object.keys(h).filter((k) => {
-      return h[k] === id;
-    });
-    return [`p:${id}`, `seen:${id}`, `left:${id}`, ...tokensAndHost];
-  });
-
-  const stale = Object.keys(h).filter((k) => {
-    return ROUND_KEYS.test(k) || k === "feedseq" || leftKeys.includes(k);
-  });
-
-  if (stale.length) await db.hdel(key, ...stale);
-  await db.hset(key, { status: "lobby", cur: 0 });
-
-  for (const k of stale) delete h[k];
-  h.status = "lobby";
-  h.cur = 0;
 
 }
 
@@ -935,22 +902,6 @@ roomsRouter.post("/:code/next", async (req, res) => {
   } h.cur = i + 1;
 
   await settle(db, code, h, now);
-  sendView(res, loaded);
-
-});
-
-roomsRouter.post("/:code/rematch", async (req, res) => {
-  
-  const loaded = await loadAsHost(req, res);
-  if (!loaded) return;
-
-  const { db, code, h } = loaded;
-  if (h.status !== "finished") {
-    res.sendStatus(409);
-    return;
-  }
-
-  await resetToLobby(db, code, h);
   sendView(res, loaded);
 
 });
