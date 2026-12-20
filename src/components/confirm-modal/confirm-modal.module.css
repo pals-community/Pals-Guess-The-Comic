@@ -1,0 +1,111 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 200;
+}
+
+.panel {
+  width: 100%;
+  max-width: 380px;
+  background: var(--ff-deep-blue);
+  border: 2px solid #fff;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-sizing: border-box;
+  color: #fff;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-family: var(--display-face);
+  font-size: 1.2rem;
+  text-align: left;
+}
+
+.message {
+  margin: 0 0 12px;
+  line-height: 1.4;
+  white-space: pre-line;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.items {
+  margin: 0 0 20px;
+}
+
+.items {
+  interpolate-size: allow-keywords;
+}
+
+.items::details-content {
+  height: 0;
+  overflow: hidden;
+  transition:
+    height 0.25s ease,
+    content-visibility 0.25s allow-discrete;
+}
+
+.items[open]::details-content {
+  height: auto;
+}
+
+.items summary {
+  cursor: pointer;
+  padding: 8px 0;
+  font-weight: 700;
+  list-style: none;
+}
+
+.items summary::-webkit-details-marker {
+  display: none;
+}
+
+.items summary::after {
+  content: "▸";
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform 0.2s ease;
+}
+
+.items[open] summary::after {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .items::details-content,
+  .items summary::after {
+    transition: none;
+  }
+}
+
+.items ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.items li {
+  padding: 3px 0;
+  line-height: 1.35;
+}
+
+.itemLabel {
+  font-weight: 700;
+}
+
+.itemLabel::after {
+  content: ": ";
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
