@@ -1,10 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "ignorePatterns": [
-    "lint/**"
-  ],
   "jsPlugins": [
-    "./lint/eslint-plugin-ultra-light.mjs",
+    "ultra-light-js/eslint",
     "@stylistic/eslint-plugin"
   ],
   "rules": {
@@ -36,7 +33,6 @@
     "ultra-light/paint-naming": "warn",
     "ultra-light/dollar-node-names": "warn",
     "ultra-light/module-level-styles": "warn",
-    "ultra-light/no-dotted-strings-in-styles": "error",
     "ultra-light/no-store-writes": "warn",
     "ultra-light/listener-needs-cleanup": "warn",
     "ultra-light/button-has-type": "warn",
