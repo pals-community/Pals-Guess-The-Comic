@@ -10,10 +10,6 @@
       "destination": "/api"
     },
     {
-      "source": "/api/discord/token",
-      "destination": "/api"
-    },
-    {
       "source": "/api/rooms/:path*",
       "destination": "/api"
     },

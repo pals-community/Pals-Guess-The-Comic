@@ -80,52 +80,6 @@ const app = express();
 
 app.use("/api/rooms", roomsRouter);
 
-app.post("/api/discord/token", noStore, express.json({ limit: JSON_SIZE_LIMIT }), async (req, res) => {
-
-  const clientId = process.env.DISCORD_CLIENT_ID ?? process.env.VITE_DISCORD_CLIENT_ID;
-  const clientSecret = process.env.DISCORD_CLIENT_SECRET;
-  const code = req.body?.code;
-
-  if (!clientId || !clientSecret) {
-    res.sendStatus(503);
-    return;
-  }
-
-  if (typeof code !== "string" || !code || code.length > 200) {
-    res.sendStatus(400);
-    return;
-  }
-
-  try {
-
-    const upstream = await fetch("https://discord.com/api/oauth2/token", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({
-        client_id: clientId,
-        client_secret: clientSecret,
-        grant_type: "authorization_code",
-        code,
-      }),
-    });
-
-    if (!upstream.ok) {
-      res.sendStatus(upstream.status === 400 ? 400 : 502);
-      return;
-    }
-
-    const { access_token } = await upstream.json();
-
-    res.json({ access_token });
-
-  } catch {
-
-    res.sendStatus(502);
-
-  }
-
-});
-
 app.get("/api/leaderboard", noStore, async (_req, res) => {
   const db = getRedis();
   if (!db) {
