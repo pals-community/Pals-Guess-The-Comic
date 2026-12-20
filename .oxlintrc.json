@@ -1,6 +1,46 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": [
+    "lint/**"
+  ],
+  "jsPlugins": [
+    "./lint/eslint-plugin-ultra-light.mjs"
+  ],
   "rules": {
-    "arrow-body-style": ["error", "always"]
+    "arrow-body-style": [
+      "error",
+      "always"
+    ],
+    "ultra-light/named-trigger-function": "error",
+    "ultra-light/trigger-requires-on-mount": "warn",
+    "ultra-light/paint-returns-nothing": "error",
+    "ultra-light/no-query-selector": "error",
+    "ultra-light/no-data-attributes": "error",
+    "ultra-light/no-async-paint": "warn",
+    "ultra-light/trigger-subscribes-read-state": "warn",
+    "ultra-light/no-binding-helpers": "warn",
+    "ultra-light/no-dom-write-in-handler": "warn",
+    "ultra-light/pure-paint": "warn",
+    "ultra-light/no-event-delegation": "warn",
+    "ultra-light/no-module-state": "warn",
+    "ultra-light/setters-as-callbacks": "warn",
+    "ultra-light/no-nested-components": "warn",
+    "ultra-light/no-late-subscribe": "error",
+    "ultra-light/query-getters-called": "error",
+    "ultra-light/no-async-error-boundary": "error",
+    "ultra-light/no-plain-text-children": "error",
+    "ultra-light/no-native-replace-children": "warn",
+    "ultra-light/no-double-own": "error",
+    "ultra-light/no-manual-dom": "warn",
+    "ultra-light/paint-naming": "warn",
+    "ultra-light/dollar-node-names": "warn",
+    "ultra-light/module-level-styles": "warn",
+    "ultra-light/no-dotted-strings-in-styles": "error",
+    "ultra-light/no-store-writes": "warn",
+    "ultra-light/listener-needs-cleanup": "warn",
+    "ultra-light/button-has-type": "warn",
+    "ultra-light/no-state-read-in-jsx": "warn",
+    "ultra-light/no-react-props": "error",
+    "ultra-light/no-markup-string-in-jsx": "error"
   }
 }
