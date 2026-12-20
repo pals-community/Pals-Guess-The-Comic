@@ -4,6 +4,10 @@ A comic cover guessing game.
 
 https://palsguesthecomic.vercel.app/
 
+<img width="1919" height="917" alt="image" src="https://github.com/user-attachments/assets/72f6cda8-f302-47a4-964d-5b6e8d9c822c" />
+<img width="1490" height="813" alt="image" src="https://github.com/user-attachments/assets/12fb92c7-a316-4e8e-ab90-55302a146521" />
+
+
 ## Games
 
 * **Guess the cover:** a DC or Marvel cover from a year or year range you choose, revealed piece by piece. You get 6 guesses.
