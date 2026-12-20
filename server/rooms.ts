@@ -44,14 +44,6 @@ const LIMIT_WINDOW_S = 600;
 
 const CODE_ATTEMPTS = 5;
 
-const ACTIVITY_ID = /^[\w.-]{1,100}$/;
-
-const ACTIVITY_ATTEMPTS = 2;
-
-const ACTIVITY_WAIT_MS = 300;
-
-const ACTIVITY_WAIT_TRIES = 6;
-
 const ROUND_KEYS = /^(cover|start|end|win|adv|tier|score|gain|g):/;
 
 const COVER_TEXT_MAX_LENGTH = 500;
@@ -103,10 +95,6 @@ interface IClaims {
 
 function roomKey(code: string) {
   return `room:${code}`;
-}
-
-function activityKey(id: string) {
-  return `activity:${id}`;
 }
 
 function randomCode() {
@@ -507,60 +495,6 @@ async function markAsLeft({ db, code, pid }: ILoaded) {
 
 }
 
-function sleep(ms: number) {
-
-  return new Promise((resolve) => {
-    return setTimeout(resolve, ms);
-  });
-
-}
-
-async function waitForRoom(
-  db: Redis,
-  code: string
-) {
-
-  for (let attempt = 0; attempt < ACTIVITY_WAIT_TRIES; attempt++) {
-    const h = await readRoom(db, code);
-    if (h) return h;
-    await sleep(ACTIVITY_WAIT_MS);
-  }
-  return null;
-
-}
-
-async function loadActivityRoom(
-  db: Redis,
-  id: string
-) {
-
-  const aKey = activityKey(id);
-
-  for (let attempt = 0; attempt < ACTIVITY_ATTEMPTS; attempt++) {
-    
-    const existing = await db.get<string>(aKey);
-    if (existing) {
-      const h = await waitForRoom(db, existing);
-      if (h) return { code: existing, h, created: false };
-      await db.del(aKey);
-      continue;
-    }
-
-    const code = randomCode();
-    if (!(await db.set(aKey, code, { nx: true, ex: TTL_S }))) continue;
-
-    if (await createRoom(db, code, ROOM_ROUND_CHOICES[0])) {
-      return { code, h: { status: "lobby" } as Hash, created: true };
-    }
-
-    await db.del(aKey);
-    
-  }
-
-  return null;
-
-}
-
 //GUESSES
 
 function claimsOf(body: Record<string, unknown> | undefined): IClaims {
@@ -818,43 +752,6 @@ roomsRouter.post("/", async (req, res) => {
   const { pid, token } = await addPlayer(db, code, nickname, now);
   await db.hset(roomKey(code), { host: pid });
   
-  res.json({ code, pid, token });
-
-});
-
-roomsRouter.post("/activity", async (req, res) => {
-  
-  const db = requireRedis(res);
-  if (!db) return;
-
-  const nickname = sanitizeNickname(req.body?.nickname);
-  const id = req.body?.instanceId;
-  if (!nickname || typeof id !== "string" || !ACTIVITY_ID.test(id)) {
-    res.sendStatus(400);
-    return;
-  }
-
-  if (!(await allowRequest(db, req, res, "join", JOIN_LIMIT))) return;
-
-  const room = await loadActivityRoom(db, id);
-  if (!room) {
-    res.sendStatus(503);
-    return;
-  }
-
-  const { code, h, created } = room;
-  const now = Date.now();
-  if (!created) {
-    if (h.status === "finished") await resetToLobby(db, code, h);
-    if (isFull(h, now)) {
-      sendError(res, 409, "Room is full.");
-      return;
-    }
-  }
-
-  const { pid, token } = await addPlayer(db, code, nickname, now);
-  if (created) await db.hset(roomKey(code), { host: pid });
-  await db.expire(activityKey(id), TTL_S);
   res.json({ code, pid, token });
 
 });
